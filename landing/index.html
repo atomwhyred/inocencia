@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>inocencIA</title>
+<title>inocencIA: un tutor para niños que funciona sin internet</title>
 <meta name="description" content="Tutor con inteligencia artificial que funciona sin internet para niños cubanos de 1.º a 6.º grado. Responde con sus propios libros de texto y lo guía paso a paso. Gratis, sin cuentas y sin anuncios.">
 <meta name="theme-color" content="#272757">
 <meta property="og:type" content="website">
@@ -136,6 +136,7 @@ section > header p { color: var(--muted); }
   .top-dl:hover { filter: brightness(1.1); }
   .top-dl:active { transform: scale(.97); }
   section, .hero { scroll-margin-top: 100px; }
+  html { scroll-padding-top: 96px; }
 }
 @media (max-width: 900px) {
   .only-wide { display: none !important; }
@@ -260,6 +261,7 @@ section > header p { color: var(--muted); }
 .steps li::before { content: counter(paso); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--red); color: var(--on-accent); font: 700 1.2rem/1 var(--font-display); }
 .steps li > div { display: grid; gap: var(--s1); padding-top: 8px; min-width: 0; }
 .steps p { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; text-decoration: none; }
 .skip:focus { top: 12px; }
 code { font-family: var(--font-data); font-size: .88em; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
@@ -282,8 +284,8 @@ td.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; whit
 details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 20px; }
 summary { cursor: pointer; font-weight: 600; padding-block: 14px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--red); font: 600 1.4rem/1 var(--font-display); }
-details[open] summary::after { content: "–"; }
+summary::after { content: "+" / ""; color: var(--red); font: 600 1.4rem/1 var(--font-display); }
+details[open] summary::after { content: "–" / ""; }
 details > p { padding-bottom: 16px; color: var(--muted); }
 
 /* Llamada final y pie */
@@ -305,7 +307,8 @@ details > p { padding-bottom: 16px; color: var(--muted); }
   }
 }
 footer { border-top: 1px solid var(--line); padding-block: 28px 40px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; color: var(--muted); font-size: var(--step--1); }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+footer nav a { display: inline-block; padding-block: 11px; }
 .flag { height: 6px; background: linear-gradient(90deg, var(--blue) 0 50%, var(--red) 50% 100%); border-radius: 3px; width: 72px; }
 
 @media (max-width: 760px) {
@@ -372,18 +375,18 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
         <h2 id="asi-responde-t">Así responde</h2>
       </header>
       <div class="two">
-        <div data-reveal class="chat" aria-label="Ejemplo de conversación con el tutor">
+        <div data-reveal class="chat" role="group" aria-label="Ejemplo de conversación con el tutor">
           <div class="chat-bar">
             <img src="img/toco.webp" alt="" width="40" height="66">
             <strong>Toco</strong>
             <span class="offline">Sin internet</span>
           </div>
-          <p class="msg msg-kid">Que es un triangulo</p>
+          <p class="msg msg-kid"><span class="sr-only">El niño pregunta: </span>Que es un triangulo</p>
           <div class="msg msg-toco">
-            <p>Un triángulo es un polígono con tres lados y tres vértices. ¿Qué otros elementos tiene un triángulo?</p>
+            <p><span class="sr-only">Toco responde: </span>Un triángulo es un polígono con tres lados y tres vértices. ¿Qué otros elementos tiene un triángulo?</p>
             <p class="cite">Matemática · 2.º grado · pág. 193</p>
           </div>
-          <p class="tap">¿Qué otros elementos tiene un triángulo?</p>
+          <p class="tap"><span class="sr-only">Respuesta rápida: </span>¿Qué otros elementos tiene un triángulo?</p>
           <p class="chat-note">Respuesta real de la app en un teléfono sin conexión. El niño contesta con un toque.</p>
         </div>
         <div class="share">
