@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://atomwhyred.github.io/inocencia/">
 <meta property="og:image" content="https://atomwhyred.github.io/inocencia/img/compartir.jpg">
 <link rel="canonical" href="https://atomwhyred.github.io/inocencia/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"inocencIA","applicationCategory":"EducationalApplication","operatingSystem":"Android 10 o superior","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Tutor con inteligencia artificial que funciona sin internet para niños cubanos de 1.º a 6.º grado.","url":"https://atomwhyred.github.io/inocencia/","license":"https://www.apache.org/licenses/LICENSE-2.0"}</script>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
@@ -97,7 +98,7 @@ p { margin: 0; }
 .wrap { max-width: 1040px; margin: 0 auto; }
 .narrow { max-width: 68ch; }
 .age { font-weight: 600; color: var(--muted); }
-section { padding-block: clamp(var(--s12), 9vw, 96px); display: grid; gap: var(--s8); }
+section { padding-block: clamp(var(--s12), 7vw, 72px); display: grid; gap: var(--s8); }
 section > header { display: grid; gap: var(--s3); }
 section > header p { color: var(--muted); }
 
@@ -219,9 +220,12 @@ section > header p { color: var(--muted); }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s4); }
 .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s6); display: grid; gap: var(--s2); align-content: start; }
 .feature p { color: var(--muted); }
+.feature .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); margin-bottom: var(--s1); }
+.feature:nth-child(even) .ico { background: var(--red-soft, rgba(220, 36, 31, .12)); color: var(--red); }
+.feature .ico svg { width: 24px; height: 24px; }
 
 /* Capturas */
-.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 32px); align-items: center; perspective: 1200px; width: 100%; max-width: 720px; margin-inline: auto; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 32px); align-items: center; perspective: 1200px; width: 100%; max-width: 900px; margin-inline: auto; }
 .shots figure { margin: 0; display: grid; gap: 10px; }
 /* Cada captura como un teléfono, los de los lados girados hacia el centro. */
 .shots img { width: 100%; aspect-ratio: 320 / 659; object-fit: cover; object-position: top; border-radius: 30px; border: 8px solid var(--bezel); }
@@ -255,10 +259,12 @@ section > header p { color: var(--muted); }
 .steps li::before { content: counter(paso); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--red); color: var(--on-accent); font: 700 1.2rem/1 var(--font-display); }
 .steps li > div { display: grid; gap: var(--s1); padding-top: 8px; min-width: 0; }
 .steps p { color: var(--muted); }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
 code { font-family: var(--font-data); font-size: .88em; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-table { width: 100%; border-collapse: collapse; min-width: 520px; }
-th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table { width: 100%; border-collapse: collapse; min-width: 0; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
 th { font-size: var(--step--1); font-weight: 600; color: var(--muted); }
 td.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -271,7 +277,7 @@ td.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; whit
 /* Preguntas */
 .faq { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
 .faq-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
-.faq-grid > .stage { max-width: 380px; }
+.faq-grid > .stage { max-width: 280px; }
 details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 20px; }
 summary { cursor: pointer; font-weight: 600; padding-block: 14px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 summary::-webkit-details-marker { display: none; }
@@ -305,18 +311,18 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .hero, .two, .faq-grid { grid-template-columns: 1fr; }
   .checks { grid-template-columns: 1fr; }
   .faq-grid > .stage { display: none; }
-  .stage { order: -1; aspect-ratio: 5 / 4; max-width: 420px; margin-bottom: calc(-1 * var(--s4)); }
-  .stage > img { width: 30%; }
-  .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .shots img { border-width: 4px; border-radius: 16px; }
-  .shot { border-radius: 16px; }
-  .shots figure:nth-child(1) { --rest: 10deg; }
-  .shots figure:nth-child(3) { --rest: -10deg; }
+  .stage { order: -1; aspect-ratio: 2 / 1; max-width: 300px; margin-bottom: calc(-1 * var(--s4)); }
+  .stage > img { width: 22%; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; perspective: none; max-width: none; padding: 8px 20% 22px; scroll-padding-inline: 20%; -webkit-overflow-scrolling: touch; }
+  .shots figure { flex: 0 0 58%; scroll-snap-align: center; }
+  .shots img { border-width: 5px; border-radius: 22px; }
+  .shot { border-radius: 22px; --rest: 0deg !important; }
   .btn { width: 100%; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#inicio"><img src="img/icono-180.png" alt="" width="34" height="34"><span>inocenc<b>IA</b></span></a>
@@ -333,7 +339,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     </div>
   </header>
 
-  <main>
+  <main id="contenido">
     <div class="hero" id="inicio">
       <div class="hero-copy">
         <p class="age">Para niños de 1.º a 6.º grado</p>
@@ -387,12 +393,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
         <h2 id="que-hace-t">Estudiar, repasar y jugar</h2>
       </header>
       <div data-reveal class="features">
-        <article class="feature"><h3>Pregunta y aprende paso a paso</h3><p>Busca primero en los libros del grado del niño y responde en dos o tres frases. Si el libro no lo explica, lo dice y sugiere preguntar al maestro.</p></article>
-        <article class="feature"><h3>Sus libros siempre a mano</h3><p>Los libros en PDF de su grado. Cada uno se abre en la página donde se quedó, y desde una respuesta se salta a la página citada.</p></article>
-        <article class="feature"><h3>Repasar sin aburrirse</h3><p>Tarjetas de memoria creadas a partir de lo que preguntó y quizzes de tres preguntas que dan estrellas y medallas.</p></article>
-        <article class="feature"><h3>Carrera de tocororos</h3><p>Hasta 6 niños, cada uno en su teléfono, conectados por el punto de acceso Wi-Fi de uno de ellos. Cada uno responde preguntas de su propio grado.</p></article>
-        <article class="feature"><h3>Un perfil para cada hermano</h3><p>Nombre, avatar y grado, que sube solo con los años. El historial, las medallas y la página de lectura son de cada uno.</p></article>
-        <article class="feature"><h3>Los adultos deciden</h3><p>Con un PIN: perfiles, archivos, avisos diarios para estudiar, voz, Pomodoro y modo batería para los apagones.</p></article>
+        <article class="feature"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><h3>Pregunta y aprende paso a paso</h3><p>Busca primero en los libros del grado del niño y responde en dos o tres frases. Si el libro no lo explica, lo dice y sugiere preguntar al maestro.</p></article>
+        <article class="feature"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5ZM4 5.5v16M8 7h8"/></svg></span><h3>Sus libros siempre a mano</h3><p>Los libros en PDF de su grado. Cada uno se abre en la página donde se quedó, y desde una respuesta se salta a la página citada.</p></article>
+        <article class="feature"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg></span><h3>Repasar sin aburrirse</h3><p>Tarjetas de memoria creadas a partir de lo que preguntó y quizzes de tres preguntas que dan estrellas y medallas.</p></article>
+        <article class="feature"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/></svg></span><h3>Carrera de tocororos</h3><p>Hasta 6 niños, cada uno en su teléfono, conectados por el punto de acceso Wi-Fi de uno de ellos. Cada uno responde preguntas de su propio grado.</p></article>
+        <article class="feature"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Un perfil para cada hermano</h3><p>Nombre, avatar y grado, que sube solo con los años. El historial, las medallas y la página de lectura son de cada uno.</p></article>
+        <article class="feature"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Los adultos deciden</h3><p>Con un PIN: perfiles, archivos, avisos diarios para estudiar, voz, Pomodoro y modo batería para los apagones.</p></article>
       </div>
     </section>
 
@@ -431,7 +437,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
         <ol class="steps">
           <li><div><h3>Descarga la app</h3><p>El archivo <code>inocencIA-…-arm64-v8a.apk</code> sirve para casi todos los teléfonos. El de <code>armeabi-v7a</code> es para teléfonos viejos de 32 bits.</p></div></li>
           <li><div><h3>Instálala</h3><p>Android preguntará si permites instalar apps de origen desconocido. Acéptalo para el navegador, Telegram o el gestor de archivos.</p></div></li>
-          <li><div><h3>Copia el modelo y los libros</h3><p>Ábrela una vez y copia el modelo <code>.gguf</code> y <code>knowledge.db</code> a <code>Android/data/com.inocencia.app/files/</code>.</p></div></li>
+          <li><div><h3>Copia el modelo y los libros</h3><p>Ábrela una vez y copia el modelo <code>.gguf</code> y <code>knowledge.db</code> a <code>Android/<wbr>data/<wbr>com.inocencia.app/<wbr>files/</code>.</p></div></li>
           <li><div><h3>Crea los perfiles</h3><p>Pon tu PIN de padre o madre, crea un perfil para cada niño y listo.</p></div></li>
         </ol>
         <div style="display:grid;gap:12px;min-width:0">
