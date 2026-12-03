@@ -91,6 +91,7 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--blue); text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+.shots:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 12px; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
 h2 { font-size: var(--step-2); font-weight: 700; }
 h3 { font-size: var(--step-1); font-weight: 700; }
@@ -410,7 +411,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
       <header class="narrow">
         <h2 id="capturas-t">Pensada para manos pequeñas</h2>
       </header>
-      <div data-reveal class="shots">
+      <div data-reveal class="shots" tabindex="0" role="region" aria-label="Capturas de la app">
         <figure><span class="shot"><img src="img/08-inicio.webp" alt="Pantalla de inicio con Toco, las medallas y las tarjetas del niño" width="320" height="659" loading="lazy"></span><figcaption>Inicio</figcaption></figure>
         <figure><span class="shot"><img src="img/09-tutor-respuesta.webp" alt="El tutor responde citando el libro y la página" width="320" height="659" loading="lazy"></span><figcaption>Tutor</figcaption></figure>
         <figure><span class="shot"><img src="img/15-carrera.webp" alt="Carrera de tocororos con una pregunta de opción múltiple" width="320" height="674" loading="lazy"></span><figcaption>Juego</figcaption></figure>
