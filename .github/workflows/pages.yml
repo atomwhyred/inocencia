@@ -17,17 +17,24 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Dos jobs: si subir y desplegar van juntos, deploy-pages a veces pregunta por el
+# artefacto antes de que la API lo liste ("Found 0 artifact(s)") y el despliegue falla.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: landing
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
